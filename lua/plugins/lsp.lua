@@ -71,7 +71,26 @@ return {
                     vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
                     vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
                 end,
+            }) 
+
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = { "c", "cpp" },
+                callback = function()
+                    vim.opt_local.cindent = true
+                    vim.opt_local.shiftwidth = 4
+                    vim.opt_local.tabstop = 4
+                    vim.opt_local.expandtab = true
+                    vim.opt_local.cinoptions:append("(s")
+                    vim.opt_local.cinoptions:append("m1")
+                end,
+            }) 
+
+            vim.filetype.add({
+                extension = {
+                    h = "c",
+                },
             })
+
         end,
     },
 }

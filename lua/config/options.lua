@@ -19,6 +19,10 @@ vim.opt.updatetime = 250
 vim.opt.timeoutlen = 300
 
 vim.opt.completeopt = { "menu", "menuone", "noselect" }
+vim.opt.wildmenu = true
+vim.opt.wildmode = { "longest:full", "full" }
+vim.opt.wildoptions = "pum"
+vim.opt.wildignorecase = true
 
 vim.opt.clipboard = "unnamedplus"
 
